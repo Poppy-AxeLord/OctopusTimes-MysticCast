@@ -1093,6 +1093,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
         We only use what you enter to prepare your reading. For entertainment purposes only · 18+
       </div>
+      <div class="privacy-note" style="margin-top:6px;font-size:10px;line-height:1.5;opacity:.6;text-align:center">By submitting you agree we store your email and answers. Ads use a hashed email only. <a href="https://octopustimes-capi.octopustimes.workers.dev/privacy" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Privacy Notice</a></div>
     </form>
   </section>
 
@@ -1114,7 +1115,7 @@
 
 <script>
 /* hook-top fills remaining space; hero .ph stretches to cover it */
-const POST_LEAD_ENDPOINT = ""; // TODO: set to your cloud-service / backend lead URL
+const POST_LEAD_ENDPOINT = "https://octopustimes-capi.octopustimes.workers.dev/lead";
 function track(ev, data){
   (window.dataLayer = window.dataLayer || []).push(Object.assign({event:ev, ts:Date.now()}, data));
   console.log('[track]', ev, data);
@@ -1428,7 +1429,7 @@ $('leadForm').addEventListener('submit',e=>{
   track('p4_lead_submit',payload);
   try{ localStorage.setItem('lead_'+Date.now(), JSON.stringify(payload)); }catch(err){}
   if(POST_LEAD_ENDPOINT){
-    fetch(POST_LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(()=>{});
+    fetch(POST_LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
   }
   $('suLine').textContent='';
   const s1=document.createTextNode('Reading #'+A.readingId+' ('+SCHOOL_LABEL[A.school]+' · '+DOMAIN_LABEL[A.domain]+') is reserved for you. We\'ll let you know as soon as it\'s ready.');
